@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:e_commerce_api_with_token/models/auth_model.dart';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService {
@@ -21,6 +22,7 @@ class AuthService {
       AuthModel model = AuthModel.fromJson(response.data);
       SharedPreferences preferences = await SharedPreferences.getInstance();
       await preferences.setString('token', model.data!['token']);
+      debugPrint("Token saved: ${model.data!['token']}");
       return model;
     }
     on DioException catch(e){
@@ -48,8 +50,6 @@ class AuthService {
         }
       );
       AuthModel model = AuthModel.fromJson(response.data);
-      SharedPreferences preferences = await SharedPreferences.getInstance();
-      await preferences.setString('token', model.data!['token']);
       return model;
     }
     on DioException catch(e){
